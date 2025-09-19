@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Add Feedback</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo">🎓 Mentor Portal</div>
+    <div class="nav-links">
+      <a href="{{ url_for('mentor_dashboard') }}">🏠 Dashboard</a>
+      <a href="{{ url_for('mentor_meetings') }}">📅 Meetings</a>
+      <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>📝 Feedback for {{ meeting.mentee_name }}</h1>
+    <p class="subtitle">Meeting: {{ meeting.title }} ({{ meeting.scheduled_at }})</p>
+
+    <div class="card">
+      <form method="post">
+        <textarea name="feedback" rows="6" placeholder="Write feedback here...">{{ meeting.feedback }}</textarea>
+        <button type="submit" class="btn">💾 Save Feedback</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

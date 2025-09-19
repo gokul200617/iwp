@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+
+<div class="navbar">
+  <div class="logo"><span class="brand-dot"></span> Mentor Portal</div>
+  <div class="nav-links">
+    <a href="{{ url_for('index') }}">Home</a>
+    {% if session.get('user') and session.get('user').role == 'mentor' %}
+      <a href="{{ url_for('mentor_dashboard') }}">Mentor</a>
+      <a href="{{ url_for('mentor_meetings') }}">Meetings</a>
+    {% elif session.get('user') and session.get('user').role == 'mentee' %}
+      <a href="{{ url_for('mentee_dashboard') }}">Mentee</a>
+    {% endif %}
+    {% if session.get('user') %}
+      <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+    {% endif %}
+  </div>
+</div>
+
+  <div class="container" style="max-width:560px">
+    <div class="card">
+      <h1>Create account</h1>
+      <form method="post">
+        <label>Username</label>
+        <input name="username" required>
+        <label>Password</label>
+        <input name="password" type="password" required>
+        <label>Role</label>
+        <select name="role" required>
+          <option value="">Select role</option>
+          <option value="mentor">Mentor</option>
+          <option value="mentee">Mentee</option>
+        </select>
+        <div style="margin-top:10px">
+          <button class="btn" type="submit">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body></html>

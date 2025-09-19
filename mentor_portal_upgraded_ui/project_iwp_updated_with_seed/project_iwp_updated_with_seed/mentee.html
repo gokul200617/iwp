@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mentor Dashboard - Christ University</title>
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --secondary: #34495e;
+      --accent: #3498db;
+      --text: #ecf0f1;
+      --text-secondary: #bdc3c7;
+      --card-bg: #34495e;
+      --card-border: #2c3e50;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--primary);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--secondary);
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header img {
+      height: 50px;
+      filter: brightness(0) invert(1);
+    }
+
+    header h1 {
+      font-size: 22px;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .section {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid var(--accent);
+    }
+
+    .section h2 {
+      font-size: 18px;
+      color: var(--accent);
+      margin-top: 0;
+      margin-bottom: 15px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    ul li {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    ul li:last-child {
+      border-bottom: none;
+    }
+
+    .graph-container {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .graph-container img {
+      width: 100%;
+      border-radius: 6px;
+    }
+
+    .mentees-list {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    .mentees-list h2 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+
+    .mentee-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .mentee-card {
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      padding: 15px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .mentee-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .mentee-card a {
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+
+    .logout {
+      text-align: right;
+      margin-top: 30px;
+    }
+
+    .logout a {
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .logout a:hover {
+      background: rgba(52, 152, 219, 0.1);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="https://christuniversity.in" target="_blank">
+      <img src="Christuniversitylogocolour.jpg" alt="Christ University Logo">
+    </a>
+    <h1>Mentor Dashboard</h1>
+  </header>
+
+  <div class="container">
+    <div class="dashboard-grid">
+      <div class="section">
+        <h2>📅 Upcoming Meetings</h2>
+        <ul>
+          <li>Meeting with Dean - July 3, 10:00 AM <span class="badge">Today</span></li>
+          <li>Project Collection - July 5, 2:00 PM</li>
+          <li>Department Review - July 8, 11:30 AM</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>📝 Meeting Records</h2>
+        <ul>
+          <li>Meeting with Gowtham - Discussed exam stress and planning strategies</li>
+          <li>Meeting with Gokul - Academic review and career goals</li>
+          <li>Meeting with Charitha - Project guidance and time management</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>📈 Academic Progress</h2>
+        <ul>
+          <li>Harshitha - Improved from 68% to 75% in last semester</li>
+          <li>Charitha - Needs attention in Projects</li>
+          <li>Gowtham - Excellent in practicals, theory needs work</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="section">
+        <h2>🌱 Personal Development</h2>
+        <ul>
+          <li>Gowtham joined a public speaking club</li>
+          <li>Gokul started journaling and improved punctuality</li>
+          <li>Harshitha leading peer study group</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>💬 Feedback & Interventions</h2>
+        <ul>
+          <li>Intervention scheduled for Harishitha's attendance issues</li>
+          <li>Positive feedback given to Gowtham for project leadership</li>
+          <li>Charitha recommended for advanced programming workshop</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>📊 Department Stats</h2>
+        <ul>
+          <li>Overall Attendance: 89% (+2% from last month)</li>
+          <li>Average Scores: 78% across all subjects</li>
+          <li>5 students recommended for internships</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mentees-list">
+      <h2>My Mentees</h2>
+      <div class="mentee-grid">
+        <div class="mentee-card">
+          <a href="gowtham-mentee.html">
+            <span>👨‍🎓</span> Gowtham
+          </a>
+        </div>
+        <div class="mentee-card">
+          <a href="charitha-mentee.html">
+            <span>👩‍🎓</span> Charitha
+          </a>
+        </div>
+        <div class="mentee-card">
+          <a href="gokul-mentee.html">
+            <span>👨‍🎓</span> Gokul
+          </a>
+        </div>
+        <div class="mentee-card">
+          <a href="harshitha-mentee.html">
+            <span>👩‍🎓</span> Harshitha
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="logout">
+      <a href="login.html">← Logout</a>
+    </div>
+  </div>
+</body>
+</html>

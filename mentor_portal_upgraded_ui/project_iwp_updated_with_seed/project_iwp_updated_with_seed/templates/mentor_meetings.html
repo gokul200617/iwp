@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mentor Meetings</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo">🎓 Mentor Portal</div>
+    <div class="nav-links">
+      <a href="{{ url_for('mentor_dashboard') }}">🏠 Dashboard</a>
+      <a href="{{ url_for('mentor_meetings') }}">📅 Meetings</a>
+      <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>📅 My Meetings</h1>
+    <p class="subtitle">Here are all your scheduled meetings.</p>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Mentee</th>
+            <th>Scheduled At</th>
+            <th>Feedback</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for meet in meetings %}
+            <tr>
+              <td>{{ meet.title }}</td>
+              <td>{{ meet.mentee_name }}</td>
+              <td>{{ meet.scheduled_at }}</td>
+              <td>{{ meet.feedback if meet.feedback else 'No feedback yet' }}</td>
+              <td><a class="btn" href="/mentor/meetings/{{meet.id}}/feedback">✏️ Add/Update</a></td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5">No meetings found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

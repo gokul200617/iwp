@@ -1,0 +1,114 @@
+:root{
+  --bg:#0f172a;
+  --card:#111827;
+  --muted:#94a3b8;
+  --text:#e5e7eb;
+  --brand:#4f46e5;
+  --brand-2:#22d3ee;
+  --accent:#10b981;
+  --danger:#ef4444;
+  --warn:#f59e0b;
+  --ring: rgba(79,70,229,.35);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  background: radial-gradient(1200px 800px at 80% -10%, rgba(34,211,238,.15), transparent 50%),
+              radial-gradient(900px 600px at -10% 100%, rgba(79,70,229,.15), transparent 50%),
+              var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+a{color:var(--brand-2);text-decoration:none}
+a:hover{opacity:.9}
+
+.navbar{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter: blur(10px);
+  background: rgba(15,23,42,.7);
+  border-bottom:1px solid rgba(148,163,184,.15);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 24px;
+}
+.logo{font-weight:700; letter-spacing:.3px; display:flex; gap:10px; align-items:center}
+.logo .brand-dot{width:8px; height:8px; border-radius:999px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); display:inline-block}
+.nav-links{display:flex; gap:16px; align-items:center}
+.nav-links a{padding:8px 12px; border-radius:10px; transition:.2s ease}
+.nav-links a.active, .nav-links a:hover{background:rgba(79,70,229,.15)}
+
+.container{max-width:1100px; margin:28px auto; padding:0 20px}
+
+.grid{display:grid; gap:18px}
+.grid.cols-2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.grid.cols-3{grid-template-columns:repeat(3, minmax(0,1fr))}
+@media (max-width: 960px){ .grid.cols-3{grid-template-columns:1fr} .grid.cols-2{grid-template-columns:1fr} }
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00));
+  border:1px solid rgba(148,163,184,.12);
+  border-radius:16px;
+  padding:20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+h1{font-size:28px; margin:10px 0 6px}
+h2{font-size:22px; margin:0 0 10px}
+.subtitle{color:var(--muted); margin-top:0}
+
+.table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0 10px;
+}
+.table thead th{
+  font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted);
+  text-align:left; padding:0 14px 6px
+}
+.table tbody tr{
+  background:var(--card);
+  border:1px solid rgba(148,163,184,.12);
+}
+.table tbody td{ padding:14px; }
+.badge{padding:6px 10px; border-radius:999px; font-size:12px; border:1px solid rgba(148,163,184,.2)}
+.badge.green{background:rgba(16,185,129,.15); border-color: rgba(16,185,129,.35)}
+.badge.red{background:rgba(239,68,68,.15); border-color: rgba(239,68,68,.35)}
+
+.btn{
+  appearance:none; border:0; outline:0;
+  padding:10px 14px; border-radius:12px; cursor:pointer;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color:#fff; font-weight:600; letter-spacing:.2px;
+  box-shadow: 0 8px 20px var(--ring);
+  transition: transform .06s ease, box-shadow .2s ease;
+  display:inline-flex; align-items:center; gap:8px;
+}
+.btn:hover{box-shadow: 0 10px 26px var(--ring)}
+.btn:active{transform: translateY(1px)}
+.btn.secondary{background:transparent; color:var(--text); border:1px solid rgba(148,163,184,.2)}
+.btn.danger{background: linear-gradient(135deg, var(--danger), #f87171)}
+
+input, select, textarea{
+  width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(148,163,184,.25);
+  background: rgba(17,24,39,.65); color:var(--text);
+  outline: none; transition: border-color .2s ease, box-shadow .2s ease; font-size:14px;
+}
+input:focus, select:focus, textarea:focus{ border-color: var(--brand-2); box-shadow: 0 0 0 4px rgba(34,211,238,.08) }
+label{display:block; font-size:13px; color:var(--muted); margin:6px 0 6px 2px}
+
+.toolbar{display:flex; justify-content:space-between; align-items:center; margin:8px 0 16px}
+.kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+.kpi{background:var(--card); border:1px solid rgba(148,163,184,.12); border-radius:16px; padding:16px}
+.kpi .label{color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.08em}
+.kpi .value{font-size:22px; margin-top:6px}
+
+.empty{
+  border:1px dashed rgba(148,163,184,.25);
+  background: rgba(17,24,39,.3);
+  border-radius:16px; padding:28px; color:var(--muted); text-align:center
+}
+
+.footer{color:var(--muted); text-align:center; padding:24px 0; border-top:1px solid rgba(148,163,184,.12); margin-top:28px}

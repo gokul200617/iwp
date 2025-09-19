@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mentee Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo">🎓 Mentor Portal</div>
+    <div class="nav-links">
+      <a href="{{ url_for('mentee_dashboard') }}">🏠 Dashboard</a>
+      <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>Hello, {{ session['user']['username'] }}</h1>
+    <p class="subtitle">Here’s your progress and upcoming meetings.</p>
+
+    <div class="card">
+      <h2>Your Details</h2>
+      {% if mentee %}
+        <p><b>Name:</b> {{ mentee.name }}</p>
+        <p><b>Email:</b> {{ mentee.email }}</p>
+        <p><b>Marks:</b> {{ mentee.marks }}</p>
+      {% else %}
+        <p>No data available yet.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2>📅 Upcoming Meetings</h2>
+      <ul>
+        {% for meet in meetings %}
+          <li><b>{{ meet.title }}</b> — {{ meet.scheduled_at }}</li>
+        {% else %}
+          <li>No meetings scheduled.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

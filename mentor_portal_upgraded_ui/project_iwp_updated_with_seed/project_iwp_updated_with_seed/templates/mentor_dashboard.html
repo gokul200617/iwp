@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mentor Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo">🎓 Mentor Portal</div>
+    <div class="nav-links">
+      <a href="{{ url_for('mentor_add_mentee') }}">+ Add Mentee</a>
+      <a href="{{ url_for('mentor_meetings') }}">📅 Meetings</a>
+      <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>Welcome, {{ session['user']['username'] }}</h1>
+    <p class="subtitle">Track and manage your mentees easily</p>
+
+    <div class="card-grid">
+      {% for m in mentees %}
+      <div class="card">
+        <h2>{{ m.name }}</h2>
+        <p><b>Email:</b> {{ m.email }}</p>
+        <p><b>Marks:</b> {{ m.marks }}</p>
+        <div class="actions">
+          <a href="{{ url_for('mentor_edit_mentee', mentee_id=m.id) }}" class="btn edit">✏️ Edit</a>
+          <a href="{{ url_for('mentor_meetings') }}" class="btn meetings">📅 Meetings</a>
+          <form method="post" action="{{ url_for('mentor_delete_mentee', mentee_id=m.id) }}" style="display:inline">
+            <button type="submit" class="btn delete">🗑 Delete</button>
+          </form>
+        </div>
+      </div>
+      {% else %}
+      <p>No mentees yet. <a href="{{ url_for('mentor_add_mentee') }}">Add one here</a>.</p>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>
